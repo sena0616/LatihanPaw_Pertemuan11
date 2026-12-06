@@ -38,6 +38,14 @@ class MatkulIn(BaseModel):
 
 class MatkulOut(MatkulIn):
     id: int
+    
+@app.post("/matkul", response_model=MatkulOut, status_code=201)
+def tambah(m: MatkulIn):
+    if any(d["kode"] == m.kode for d in DATA):
+        raise HTTPException(status_code=409, detail="Kode mata kuliah sudah ada")
+    baru = {"id": len(DATA) + 1, **m.model_dump()}
+    DATA.append(baru)
+    return baru
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
