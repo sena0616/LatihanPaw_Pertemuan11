@@ -4,12 +4,13 @@
 "use client";
 import { useEffect, useState } from "react";
 import KartuMatkul from "../components/KartuMatkul";
+import FormMatkul from "../components/FormMatkul";
 
 export default function Beranda() {
   const [data, setData] = useState(null);
   const [galat, setGalat] = useState(null);
 
-  useEffect(() => {
+  function muat() {
     fetch("http://localhost:8000/matkul")
       .then((r) => {
         if (!r.ok) throw new Error("Server membalas " + r.status);
@@ -17,11 +18,16 @@ export default function Beranda() {
       })
       .then(setData)
       .catch(setGalat);
+  }
+
+  useEffect(() => {
+    muat();
   }, []);
 
   return (
     <main>
       <h1>Mata kuliah</h1>
+      <FormMatkul onTersimpan={muat} />
       {galat && <p role="alert">Gagal memuat: {galat.message}</p>}
       {!galat && !data && <p>Memuat...</p>}
       {data &&
