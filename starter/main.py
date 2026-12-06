@@ -47,6 +47,13 @@ def tambah(m: MatkulIn):
     DATA.append(baru)
     return baru
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
+@app.put("/matkul/{kode}")
+def ubah(kode: str, m: MatkulIn):
+    for i, d in enumerate(DATA):
+        if d["kode"] == kode:
+            DATA[i] = {**d, **m.model_dump()}
+            return DATA[i]
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
 app.add_middleware(
