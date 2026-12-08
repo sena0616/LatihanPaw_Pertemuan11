@@ -15,3 +15,4 @@ CREATE TABLE krs (
   semester INT NOT NULL,
   PRIMARY KEY (mahasiswa_id, matkul_id, semester)
 );
+
