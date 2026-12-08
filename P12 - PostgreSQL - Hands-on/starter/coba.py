@@ -7,3 +7,9 @@ with Session(engine) as db:
     q = select(Matkul).where(Matkul.sks == 3).order_by(Matkul.nama)
     for m in db.scalars(q):
         print(m.kode, m.nama)
+
+    baru = Matkul(kode="IF25-30001", nama="Kecerdasan Buatan", sks=3)
+    db.add(baru)
+    db.commit()
+    db.refresh(baru)
+    print("id baru:", baru.id)
