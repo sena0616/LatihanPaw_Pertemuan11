@@ -1,4 +1,4 @@
-from typing import Annotated, Literal
+﻿from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from .database import get_db
 from .models import Kategori, Tanaman
+from .saran import router as saran_router
 
 app = FastAPI(title="API PLANTOPIA")
 
@@ -19,6 +20,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(saran_router)
 
 DB = Annotated[Session, Depends(get_db)]
 
