@@ -3,7 +3,16 @@ import { useNavigate } from 'react-router-dom'
 import useKoleksi from '../hooks/useKoleksi.js'
 import './Tambah.css'
 
-const AWAL = { judul: '', kategori: 'Daun', namaLatin: '', frekuensiSiram: '', kebutuhanCahaya:'teduh' }
+const KATEGORI = ['Daun', 'Bunga', 'Sukulen', 'Gantung']
+const CAHAYA = ['teduh', 'sedang', 'penuh']
+
+const AWAL = {
+  judul: '',
+  kategori: KATEGORI[0],
+  namaLatin: '',
+  frekuensiSiram: '',
+  kebutuhanCahaya: CAHAYA[0],
+}
 
 export default function Tambah() {
   const { tambah } = useKoleksi()
@@ -13,14 +22,28 @@ export default function Tambah() {
 
   const ubah = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  const simpan = (e) => {
+  const simpan = async (e) => {
     e.preventDefault()
-    if (form.judul.trim().length < 3) {
+
+    const judul = form.judul.trim()
+    const namaLatin = form.namaLatin.trim()
+    const frekuensiSiram = form.frekuensiSiram.trim()
+
+    if (judul.length < 3) {
       setGalat('Judul wajib diisi, minimal 3 karakter.')
       return
     }
-    tambah({ ...form, judul: form.judul.trim() })
-    navigate('/koleksi')
+    if (!namaLatin || !frekuensiSiram) {
+      setGalat('Nama latin dan frekuensi siram wajib diisi.')
+      return
+    }
+
+    try {
+      await tambah({ ...form, judul, namaLatin, frekuensiSiram })
+      navigate('/koleksi')
+    } catch (err) {
+      setGalat(err.message)
+    }
   }
 
   return (
@@ -33,10 +56,9 @@ export default function Tambah() {
 
       <label htmlFor="kategori">Kategori</label>
       <select id="kategori" name="kategori" value={form.kategori} onChange={ubah}>
-        <option>Daun</option>
-        <option>Bunga</option>
-        <option>Sukulen</option>
-        <option>Gantung</option>
+        {KATEGORI.map((k) => (
+          <option key={k}>{k}</option>
+        ))}
       </select>
 
       <label htmlFor="namaLatin">Nama Latin</label>
@@ -46,12 +68,16 @@ export default function Tambah() {
       <input id="frekuensiSiram" name="frekuensiSiram" value={form.frekuensiSiram} onChange={ubah} />
 
       <label htmlFor="kebutuhanCahaya">kebutuhan Cahaya</label>
-      <select id="kebutuhanCahaya" name="kebutuhanCahaya" value={form.kebutuhanCahaya} onChange={ubah}>
-        <option>teduh</option>
-        <option>sedang</option>
-        <option>penuh</option>
+      <select
+        id="kebutuhanCahaya"
+        name="kebutuhanCahaya"
+        value={form.kebutuhanCahaya}
+        onChange={ubah}
+      >
+        {CAHAYA.map((c) => (
+          <option key={c}>{c}</option>
+        ))}
       </select>
-
 
       <button type="submit">Simpan</button>
     </form>
