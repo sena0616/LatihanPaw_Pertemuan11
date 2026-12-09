@@ -1,6 +1,7 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import useKoleksi from '../hooks/useKoleksi.js'
+import SaranKategori from '../components/SaranKategori.jsx'
 import './Tambah.css'
 
 const KATEGORI = ['Daun', 'Bunga', 'Sukulen', 'Gantung']
@@ -53,6 +54,8 @@ export default function Tambah() {
       <label htmlFor="judul">Judul</label>
       <input id="judul" name="judul" value={form.judul} onChange={ubah} />
       {galat && <p role="alert">{galat}</p>}
+
+      <SaranKategori nama={form.judul} namaLatin={form.namaLatin} onPilih={(kat) => setForm((prev) => ({ ...prev, kategori: kat }))} />
 
       <label htmlFor="kategori">Kategori</label>
       <select id="kategori" name="kategori" value={form.kategori} onChange={ubah}>
